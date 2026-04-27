@@ -61,13 +61,13 @@ Detecting risky clients is more important than overall accuracy in financial sys
 ## 📸 Application Screenshots
 
 ### Dashboard
-![Dashboard](images/2.png)
+![Dashboard](images/2.PNG)
 
 ### Prediction Page
-![Prediction](images/1.png)
+![Prediction](images/1.PNG)
 
 ### Model Information
-![Model Info](images/3.png)
+![Model Info](images/3.PNG)
 
 The app includes:
 
