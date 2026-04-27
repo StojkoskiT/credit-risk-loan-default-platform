@@ -58,7 +58,16 @@ Detecting risky clients is more important than overall accuracy in financial sys
 
 ---
 
-## 💻 Application (Streamlit)
+## 📸 Application Screenshots
+
+### Dashboard
+![Dashboard](images/2.png)
+
+### Prediction Page
+![Prediction](images/1.png)
+
+### Model Information
+![Model Info](images/3.png)
 
 The app includes:
 
