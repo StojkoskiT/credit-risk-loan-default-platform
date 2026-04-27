@@ -1,62 +1,132 @@
-# 🏦 Credit Risk & Loan Default Intelligence Platform
+# 🏦 Credit Risk & Loan Default Prediction Platform
 
-## 📌 Project Overview
-
-This project is an end-to-end machine learning application designed to predict the probability of loan default using real-world financial data.
-
-The goal is to help financial institutions identify high-risk clients before approving loans.
+An end-to-end machine learning application designed to **predict loan default risk** and support data-driven decision-making in financial services.
 
 ---
 
-## 🎯 Business Problem
+## 🎯 Problem
 
-Loan default is a major financial risk. Approving high-risk applicants can lead to significant losses.
+Financial institutions need to assess whether a client is likely to default on a loan.  
+Incorrect decisions can lead to significant financial loss.
 
-This system predicts whether a client is likely to default and provides an easy-to-use interface for decision-making.
+This project builds a machine learning system to:
+- Predict default risk
+- Identify high-risk clients
+- Support better lending decisions
 
 ---
 
 ## 📊 Dataset
 
 - Source: Home Credit Default Risk (Kaggle)
-- Main file used: `application_train.csv`
+- File used: `application_train.csv`
+- Size: ~300,000 rows
+- Features: 200+ variables
+- Challenge: **Highly imbalanced target (few defaults)**
 
 ---
 
 ## 🛠️ Project Workflow
 
 ### 1. Data Processing
-- Removed columns with high missing values
-- Filled missing values:
+- Removed columns with high missing values (>40–50%)
+- Handled missing data:
   - Numerical → median
   - Categorical → mode
 
 ### 2. Feature Engineering
-- One-hot encoding for categorical variables
-- Feature scaling using StandardScaler
+- One-hot encoding (`pd.get_dummies`)
+- Reduced multicollinearity (drop_first=True)
+- Converted categorical variables into numerical format
 
-### 3. Model Training
-Models tested:
-- Logistic Regression
-- Random Forest
+### 3. Modeling Strategy
 
-Final model:
-- Balanced Random Forest
+Tested multiple models:
+- Logistic Regression (baseline)
+- Random Forest (high accuracy, poor recall ❌)
+- ✅ **Balanced Random Forest (final model)**
 
 ---
 
 ## 📈 Model Performance
 
-- Improved recall for default class (TARGET = 1)
-- Focus on identifying high-risk clients rather than maximizing accuracy
+| Metric        | Score |
+|--------------|------|
+| Recall       | ~0.62 |
+| ROC-AUC      | ~0.73 |
+| Accuracy     | ~0.72 |
+
+### 🔍 Key Insight
+
+Accuracy was misleading due to class imbalance.  
+The final model prioritizes **recall**, ensuring better detection of high-risk clients.
 
 ---
 
-## 🧠 Key Insight
+## 💻 Streamlit Application
 
-Detecting risky clients is more important than overall accuracy in financial systems.
+The project includes an interactive web app built with Streamlit.
+
+### Features:
+
+#### 📊 Dashboard
+- Default rate overview
+- Income vs default analysis
+- Credit distribution insights
+
+#### 🔍 Prediction Tool
+Users input:
+- Income
+- Credit amount
+- Age
+- Employment days
+- Family size
+
+Outputs:
+- Risk classification (Low / High)
+- Default probability %
+
+#### 📘 Model Information Page
+- Model explanation
+- Feature overview
+- Limitations and assumptions
 
 ---
+
+## 🧠 Business Value
+
+- Helps detect risky clients earlier  
+- Supports smarter lending decisions  
+- Demonstrates real-world ML trade-offs (recall vs accuracy)  
+
+---
+
+## ⚠️ Limitations
+
+- UI uses fewer features than full model  
+- Simplified inputs vs real-world production system  
+- Further tuning could improve performance  
+
+---
+
+## 🛠️ Tech Stack
+
+- Python (Pandas, NumPy, Scikit-learn)
+- Machine Learning (Classification)
+- Streamlit (Deployment)
+- Matplotlib, Seaborn (Visualization)
+- Git & GitHub
+
+---
+
+## 🚀 How to Run
+
+```bash
+git clone https://github.com/StojkoskiT/credit-risk-loan-default-platform.git
+cd credit-risk-loan-default-platform
+pip install -r requirements.txt
+streamlit run app/app.py
+```
 
 ## 📸 Application Screenshots
 
@@ -69,68 +139,7 @@ Detecting risky clients is more important than overall accuracy in financial sys
 ### Model Information
 ![Model Info](images/3.PNG)
 
-The app includes:
-
-### 📊 Dashboard
-- Total clients
-- Default rate
-- Average income and credit
-- Business insights
-
-### 🧠 Prediction Page
-- User inputs financial data
-- Outputs:
-  - Risk level (High / Low)
-  - Default probability
-
-### ℹ️ Model Information
-- Model explanation
-- Feature importance (simplified)
-- Limitations
-
----
-
-## ▶️ How to Run
-
-```bash
-git clone https://github.com/StojkoskiT/credit-risk-loan-default-platform.git
-cd credit-risk-loan-default-platform
-
-python -m venv venv
-venv\Scripts\activate
-
-pip install -r requirements.txt
-
-streamlit run app/app.py
-
-📁 Project Structure
-credit-risk-loan-default-platform/
-│
-├── app/
-├── data/
-├── models/
-├── notebooks/
-├── src/
-├── README.md
-├── requirements.txt
-└── .gitignore
-
-🚀 Future Improvements
-Use additional datasets (bureau, previous applications)
-Add more features for prediction
-Improve UI/UX
-Deploy app online
-
-💪 Skills Demonstrated
-Data Cleaning & Preprocessing
-Feature Engineering
-Machine Learning
-Model Evaluation
-Streamlit Deployment
-Git & Version Control
-Business Interpretation
-
 👤 Author
 Trpo Stojkoski
-https://github.com/StojkoskiT
+email: stojkoski.trpo@gmail.com
 https://www.linkedin.com/in/trpo-stojkoski/
